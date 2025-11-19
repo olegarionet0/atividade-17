@@ -1,0 +1,109 @@
+/* Reset básico para limpar margens padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que a borda não aumente o tamanho total da caixa */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+h1 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* ==========================================================
+   PARTE 1: CONCEITOS DE DISPLAY (Block, Inline, Inline-Block)
+   ========================================================== */
+
+/* 1. DISPLAY BLOCK */
+.exemplo-block {
+    display: block; /* Comportamento padrão de divs. Ocupa 100% da largura. */
+    width: 50%;     /* Mesmo definindo largura, ele força uma quebra de linha após ele */
+    background-color: #ff7675; /* Vermelho claro */
+    padding: 10px;
+    margin-bottom: 5px;
+    border: 2px solid #d63031;
+    color: white;
+}
+
+/* 2. DISPLAY INLINE */
+.exemplo-inline {
+    display: inline; /* Só ocupa a largura do conteúdo (texto). */
+    background-color: #74b9ff; /* Azul claro */
+    padding: 10px;
+    border: 2px solid #0984e3;
+    color: white;
+    
+    /* NOTA IMPORTANTE: Elementos 'inline' ignoram width e height, 
+       e também ignoram margens verticais (top/bottom). */
+    width: 200px;   /* Isso será ignorado */
+    height: 100px;  /* Isso será ignorado */
+    margin-top: 50px; /* Isso será ignorado visualmente no fluxo */
+}
+
+/* 3. DISPLAY INLINE-BLOCK */
+.exemplo-inline-block {
+    display: inline-block; /* O melhor dos dois mundos. */
+    /* Fica um ao lado do outro (como inline) mas aceita altura/largura (como block). */
+    
+    width: 150px; 
+    height: 80px;
+    background-color: #55efc4; /* Verde claro */
+    border: 2px solid #00b894;
+    margin: 5px;
+    padding: 20px; /* Espaço interno da caixa */
+}
+
+/* ==========================================================
+   PARTE 2: CONCEITOS DE FLEXBOX
+   ========================================================== */
+
+.container-flex {
+    /* Ativa o Flexbox. Transforma os filhos diretos em "flex items" */
+    display: flex; 
+
+    /* FLEX-DIRECTION define o EIXO PRINCIPAL (Main Axis).
+       row (padrão): esquerda para direita.
+       column: cima para baixo. */
+    flex-direction: row; 
+
+    /* FLEX-WRAP define se os itens podem quebrar linha.
+       nowrap (padrão): espreme tudo na mesma linha.
+       wrap: joga para a linha de baixo se faltar espaço. */
+    flex-wrap: wrap;
+
+    /* JUSTIFY-CONTENT: Alinha itens no EIXO PRINCIPAL (Main Axis).
+       Como usampos row, aqui alinha horizontalmente. */
+    justify-content: space-around; /* Distribui espaço ao redor dos itens */
+
+    /* ALIGN-ITEMS: Alinha itens no EIXO TRANSVERSAL (Cross Axis).
+       Como estamos em row, aqui alinha verticalmente. */
+    align-items: center; 
+
+    /* Estilização do container para visualização */
+    background-color: #2d3436; /* Fundo escuro */
+    height: 400px; /* Altura fixa para podermos ver o alinhamento vertical */
+    border: 4px solid #000;
+    margin-top: 20px;
+}
+
+/* Estilo dos itens filhos dentro do flexbox */
+.item {
+    background-color: #fdcb6e; /* Amarelo */
+    border: 2px solid #e17055;
+    width: 100px;
+    height: 100px;
+    font-size: 2rem;
+    font-weight: bold;
+    
+    /* Dica Extra: Podemos usar Flexbox DENTRO do item para centralizar o texto dele */
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente o número */
+    align-items: center;     /* Centraliza verticalmente o número */
+}
